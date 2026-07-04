@@ -18,6 +18,7 @@ class MenuMateApp extends StatelessWidget {
         fontFamily: 'Roboto',
       ),
       home: const HomePage(),
+      
     );
   }
 }
