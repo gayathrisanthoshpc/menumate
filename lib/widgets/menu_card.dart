@@ -20,7 +20,7 @@ class MenuCard extends StatelessWidget {
     final vegColor = dish.isVeg ? AppColors.veg : AppColors.nonVeg;
 
     return Container(
-      margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
+      margin: const EdgeInsets.symmetric(vertical: 6),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
         color: AppColors.surface,
@@ -79,10 +79,13 @@ class MenuCard extends StatelessWidget {
           ),
           IconButton(
             onPressed: onSpeakerTap,
+            iconSize: 20,
+            padding: const EdgeInsets.all(12),
+            constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
             icon: Icon(
               isSpeaking ? Icons.volume_up : Icons.volume_up_outlined,
-              color: isSpeaking ? AppColors.secondary : AppColors.mutedText,
             ),
+            color: isSpeaking ? AppColors.secondary : AppColors.mutedText,
             tooltip: 'Read dish aloud',
           ),
         ],

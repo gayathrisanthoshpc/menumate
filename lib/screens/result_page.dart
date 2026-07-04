@@ -45,7 +45,7 @@ class _ResultPageState extends State<ResultPage> {
       body: Stack(
         children: [
           ListView.builder(
-            padding: const EdgeInsets.only(top: 8, bottom: 60),
+            padding: const EdgeInsets.only(left: 12, right: 12, top: 8, bottom: 60),
             itemCount: dishes.length,
             itemBuilder: (context, index) {
               final dish = dishes[index];

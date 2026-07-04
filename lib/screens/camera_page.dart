@@ -53,40 +53,52 @@ class CameraPage extends StatelessWidget {
               ),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                TextButton.icon(
-                  onPressed: () {
-                    // TODO (Member 3): open gallery picker
-                  },
-                  icon: const Icon(Icons.image_outlined, color: Colors.white),
-                  label: const Text('Gallery', style: TextStyle(color: Colors.white)),
-                ),
-                ElevatedButton(
-                  onPressed: () => _handleCapture(context),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.secondary,
-                    foregroundColor: Colors.white,
-                    shape: const StadiumBorder(),
-                    padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
+          SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  TextButton.icon(
+                    onPressed: () {
+                      // TODO (Member 3): open gallery picker
+                    },
+                    style: TextButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+                      minimumSize: const Size(0, 44),
+                    ),
+                    icon: const Icon(Icons.image_outlined, color: Colors.white, size: 20),
+                    label: const Text('Gallery', style: TextStyle(color: Colors.white)),
                   ),
-                  child: const Text('Capture'),
-                ),
-                TextButton.icon(
-                  onPressed: () {
-                    // Skips OCR/Gemini and jumps straight to mock results
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (_) => const ResultPage()),
-                    );
-                  },
-                  icon: const Icon(Icons.auto_awesome, color: Colors.white),
-                  label: const Text('Mock', style: TextStyle(color: Colors.white)),
-                ),
-              ],
+                  ElevatedButton(
+                    onPressed: () => _handleCapture(context),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.secondary,
+                      foregroundColor: Colors.white,
+                      shape: const StadiumBorder(),
+                      padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
+                      minimumSize: const Size(0, 44),
+                    ),
+                    child: const Text('Capture'),
+                  ),
+                  TextButton.icon(
+                    onPressed: () {
+                      // Skips OCR/Gemini and jumps straight to mock results
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const ResultPage()),
+                      );
+                    },
+                    style: TextButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+                      minimumSize: const Size(0, 44),
+                    ),
+                    icon: const Icon(Icons.auto_awesome, color: Colors.white, size: 20),
+                    label: const Text('Mock', style: TextStyle(color: Colors.white)),
+                  ),
+                ],
+              ),
             ),
           ),
         ],
