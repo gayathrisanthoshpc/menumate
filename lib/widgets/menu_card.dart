@@ -17,7 +17,7 @@ class MenuCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final vegColor = dish.isVeg ? Colors.green.shade600 : Colors.red.shade600;
+    final vegColor = dish.isVeg ? AppColors.veg : AppColors.nonVeg;
 
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),

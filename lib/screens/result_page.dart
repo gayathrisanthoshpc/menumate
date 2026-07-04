@@ -64,14 +64,14 @@ class _ResultPageState extends State<ResultPage> {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                 decoration: BoxDecoration(
-                  color: AppColors.secondary.withOpacity(0.15),
+                  color: AppColors.secondaryLight,
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
                   'Summary: $nonVegCount Non-Veg • $vegCount Veg',
                   style: const TextStyle(
                     fontWeight: FontWeight.w500,
-                    color: AppColors.text,
+                    color: AppColors.secondary,
                   ),
                 ),
               ),
