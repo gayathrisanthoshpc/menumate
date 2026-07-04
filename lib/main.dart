@@ -12,13 +12,12 @@ class MenuMateApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      title: 'MenuMate',
       theme: ThemeData(
-        useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.orange),
-        fontFamily: 'Roboto',
+        useMaterial3: true,
       ),
       home: const HomePage(),
-      
     );
   }
 }
