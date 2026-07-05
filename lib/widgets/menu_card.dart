@@ -3,7 +3,7 @@ import '../models/dish.dart';
 import '../utils/colors.dart';
 import '../utils/constants.dart';
 
-class MenuCard extends StatelessWidget {
+class MenuCard extends StatefulWidget {
   final Dish dish;
   final bool isSpeaking;
   final VoidCallback onSpeakerTap;
@@ -16,11 +16,51 @@ class MenuCard extends StatelessWidget {
   });
 
   @override
+  State<MenuCard> createState() => _MenuCardState();
+}
+
+class _MenuCardState extends State<MenuCard> with SingleTickerProviderStateMixin {
+  late AnimationController _pulseController;
+
+  @override
+  void initState() {
+    super.initState();
+    _pulseController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 500),
+      lowerBound: 1.0,
+      upperBound: 1.15,
+    );
+    if (widget.isSpeaking) _pulseController.repeat(reverse: true);
+  }
+
+  @override
+  void didUpdateWidget(MenuCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.isSpeaking && !oldWidget.isSpeaking) {
+      _pulseController.repeat(reverse: true);
+    } else if (!widget.isSpeaking && oldWidget.isSpeaking) {
+      _pulseController.stop();
+      _pulseController.value = 1.0;
+    }
+  }
+
+  @override
+  void dispose() {
+    _pulseController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final vegColor = dish.isVeg ? AppColors.veg : AppColors.nonVeg;
+    final dish = widget.dish;
+    final badgeColor = dish.isVeg ? AppColors.veg : AppColors.nonVeg;
+    final badgeBg = dish.isVeg
+        ? AppColors.veg.withOpacity(0.12)
+        : AppColors.nonVeg.withOpacity(0.12);
 
     return Container(
-      margin: const EdgeInsets.symmetric(vertical: 6),
+      margin: const EdgeInsets.symmetric(vertical: 5, horizontal: 4),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
         color: AppColors.surface,
@@ -30,33 +70,37 @@ class MenuCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: 14,
-            height: 14,
-            margin: const EdgeInsets.only(top: 4, right: 10),
-            decoration: BoxDecoration(
-              border: Border.all(color: vegColor, width: 1.5),
-              borderRadius: BorderRadius.circular(3),
-            ),
-            child: Center(
-              child: Container(
-                width: 6,
-                height: 6,
-                decoration: BoxDecoration(color: vegColor, shape: BoxShape.circle),
-              ),
-            ),
-          ),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  dish.name,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.text,
-                  ),
+                Row(
+                  children: [
+                    Text(
+                      dish.name,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.text,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: badgeBg,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Text(
+                        dish.isVeg ? 'VEG' : 'NON-VEG',
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w600,
+                          color: badgeColor,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
                 if (dish.description.isNotEmpty) ...[
                   const SizedBox(height: 4),
@@ -65,28 +109,35 @@ class MenuCard extends StatelessWidget {
                     style: const TextStyle(fontSize: 13, color: AppColors.mutedText),
                   ),
                 ],
-                const SizedBox(height: 6),
-                Text(
-                  dish.price,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.text,
+                const SizedBox(height: 8),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: AppColors.secondaryLight,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(
+                    dish.price,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.secondary,
+                    ),
                   ),
                 ),
               ],
             ),
           ),
-          IconButton(
-            onPressed: onSpeakerTap,
-            iconSize: 20,
-            padding: const EdgeInsets.all(12),
-            constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
-            icon: Icon(
-              isSpeaking ? Icons.volume_up : Icons.volume_up_outlined,
+          ScaleTransition(
+            scale: _pulseController,
+            child: IconButton(
+              onPressed: widget.onSpeakerTap,
+              icon: Icon(
+                widget.isSpeaking ? Icons.volume_up : Icons.volume_up_outlined,
+                color: widget.isSpeaking ? AppColors.secondary : AppColors.mutedText,
+              ),
+              tooltip: 'Read dish aloud',
             ),
-            color: isSpeaking ? AppColors.secondary : AppColors.mutedText,
-            tooltip: 'Read dish aloud',
           ),
         ],
       ),
